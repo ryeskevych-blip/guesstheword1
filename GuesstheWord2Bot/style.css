@@ -1,0 +1,329 @@
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #050a05;
+    color: #33ff33;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+.game-container {
+    background: #0a110a;
+    padding: 35px;
+    border-radius: 30px;
+    border: 12px solid #1a261a;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.9),
+        inset 0 0 30px rgba(51, 255, 51, 0.2);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.game-container::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 10;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #1a3c1a;
+    margin: 20px 0;
+}
+
+/* СТАРТОВИЙ ЕКРАН ТА ЛОГОТИП */
+.terminal-logo {
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: center;
+    display: inline-block;
+    color: #33ff33;
+    text-shadow: 0 0 8px #33ff33;
+    margin-bottom: 15px;
+}
+
+.blink-title {
+    margin-top: 0;
+    font-size: 22px;
+    color: #33ff33;
+    text-shadow: 0 0 10px #33ff33;
+    animation: terminal-blink 1s infinite alternate;
+}
+
+@keyframes terminal-blink {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.7;
+    }
+}
+
+/* БЛОК ІНСТРУКЦІЇ ТА СТАТУСУ */
+.welcome-info-details {
+    text-align: left;
+    background: rgba(51, 255, 51, 0.05);
+    border: 1px dashed #33ff33;
+    margin: 25px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.details-toggle-btn {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #33ff33;
+    text-shadow: 0 0 5px #33ff33;
+    background: rgba(51, 255, 51, 0.1);
+    outline: none;
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.details-toggle-btn::before {
+    content: "► ";
+    margin-right: 10px;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.welcome-info-details[open] .details-toggle-btn::before {
+    transform: rotate(90deg);
+}
+
+.welcome-info-content {
+    padding: 15px;
+    border-top: 1px dashed rgba(51, 255, 51, 0.4);
+}
+
+/* НАЛАШТУВАННЯ СЕЛЕКТОРІВ */
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.setting-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+select {
+    background-color: #050a05;
+    color: #33ff33;
+    border: 2px solid #33ff33;
+    padding: 8px 12px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    outline: none;
+    text-shadow: 0 0 5px rgba(51, 255, 51, 0.5);
+}
+
+/* СИСТЕМНІ КНОПКИ УПРАВЛІННЯ */
+button {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    background-color: #0d220d;
+    color: #33ff33;
+    border: 3px solid #1a3c1a;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    box-shadow: 0 4px 0 #081308, 0 4px 10px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(51, 255, 51, 0.2);
+    text-shadow: 0 0 6px #33ff33;
+    transition: all 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #143514;
+    border-color: #33ff33;
+    box-shadow: 0 4px 0 #0d220d, 0 0 15px rgba(51, 255, 51, 0.4), inset 0 0 10px rgba(51, 255, 51, 0.3);
+}
+
+button:active:not(:disabled) {
+    top: 4px;
+    box-shadow: 0 0 0 #000, inset 0 0 15px rgba(51, 255, 51, 0.5);
+}
+
+button:disabled {
+    background-color: #050a05;
+    color: #1a3c1a;
+    border-color: #081308;
+    box-shadow: none;
+    text-shadow: none;
+    cursor: not-allowed;
+}
+
+.start-system-btn {
+    font-size: 20px;
+    padding: 15px 30px;
+    animation: pulse-glow 2s infinite;
+    margin: 15px 0;
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 4px 0 #081308, 0 0 10px rgba(51, 255, 51, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 0 #081308, 0 0 25px rgba(51, 255, 51, 0.8);
+    }
+
+    100% {
+        box-shadow: 0 4px 0 #081308, 0 0 10px rgba(51, 255, 51, 0.4);
+    }
+}
+
+/* ІГРОВИЙ ЕКРАН ТА СТАТИСТИКА */
+.stats-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat-box {
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 8px #33ff33;
+}
+
+#score-view {
+    background: rgba(51, 255, 51, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px dashed #33ff33;
+}
+
+#question-container {
+    margin: 15px 0;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+/* ВІДОБРАЖЕННЯ ЗАГАДАНОГО СЛОВА */
+.word-display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.letter-box {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #33ff33;
+    border-radius: 4px;
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #050a05;
+    box-shadow: 0 0 10px rgba(51, 255, 51, 0.3), inset 0 0 8px rgba(51, 255, 51, 0.2);
+    text-shadow: 0 0 8px #33ff33;
+}
+
+
+.keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+}
+
+.key-btn {
+    padding: 12px 16px;
+    background-color: #081308;
+    color: #22aa22;
+    border: 1px solid #143514;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 3px 0 #030703;
+    transition: all 0.2s ease;
+    text-shadow: none;
+}
+
+.key-btn:hover:not(:disabled) {
+    background-color: #102e10;
+    color: #33ff33;
+    border-color: #33ff33;
+    box-shadow: 0 3px 0 #081308, 0 0 12px rgba(51, 255, 51, 0.4);
+}
+
+.key-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.key-btn:disabled {
+    background-color: #030503;
+    color: #132a13;
+    border-color: #050a05;
+    transform: translateY(3px);
+    box-shadow: none;
+    text-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ФІНАЛЬНИЙ ЕКРАН */
+.success-title {
+    color: #33ff33;
+    text-shadow: 0 0 15px #33ff33, 0 0 25px rgba(51, 255, 51, 0.5);
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.index-info {
+    margin: 20px 0;
+}
+
+.final-score-text {
+    font-size: 18px;
+    font-weight: bold;
+    border-top: 1px dashed rgba(51, 255, 51, 0.3);
+    padding-top: 10px;
+    margin-top: 15px;
+}
